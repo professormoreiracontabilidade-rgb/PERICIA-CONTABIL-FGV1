@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b3478">
+  <meta name="description" content="Quiz mobile comentado de Perícia Contábil — Curso de Contabilidade Professor Moreira">
+  <title>Perícia Contábil — Quiz Professor Moreira</title>
+  <style>
+    :root {
+      --azul-950: #061b42;
+      --azul-900: #0b2d66;
+      --azul-800: #0b3f8f;
+      --azul-700: #075ab8;
+      --azul-500: #1597e5;
+      --azul-100: #e9f5ff;
+      --azul-50: #f4faff;
+      --vermelho-700: #a80d26;
+      --vermelho-600: #d31635;
+      --vermelho-500: #ef2c49;
+      --verde-700: #087648;
+      --verde-100: #dff8ec;
+      --amarelo-100: #fff5c8;
+      --cinza-900: #172033;
+      --cinza-700: #46526a;
+      --cinza-500: #778198;
+      --cinza-300: #cbd5e1;
+      --cinza-200: #e2e8f0;
+      --cinza-100: #f1f5f9;
+      --branco: #ffffff;
+      --sombra: 0 18px 45px rgba(6, 36, 81, 0.15);
+      --raio: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--cinza-900);
+      background:
+        radial-gradient(circle at 15% 0%, rgba(38, 169, 255, 0.24), transparent 30%),
+        linear-gradient(145deg, #e9f7ff 0%, #f7fbff 48%, #e8f1fb 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.58;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid rgba(21, 151, 229, 0.35);
+      outline-offset: 2px;
+    }
+
+    .app {
+      width: min(100%, 880px);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 14px 12px calc(28px + env(safe-area-inset-bottom));
+      position: relative;
+    }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      color: var(--branco);
+      background: linear-gradient(135deg, var(--azul-950), var(--azul-700));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 17px;
+      box-shadow: 0 12px 28px rgba(5, 45, 103, 0.2);
+    }
+
+    .brand-mark {
+      display: grid;
+      flex: 0 0 42px;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 2px solid rgba(255, 255, 255, 0.82);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .brand-copy span {
+      display: block;
+      opacity: 0.8;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .brand-copy strong {
+      display: block;
+      overflow: hidden;
+      font-size: 15px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .quiz-header {
+      display: none;
+      padding: 13px 14px 12px;
+      margin-bottom: 10px;
+      color: var(--branco);
+      background: linear-gradient(135deg, var(--azul-900), var(--azul-700));
+      border-radius: 17px;
+      box-shadow: 0 11px 26px rgba(6, 56, 123, 0.18);
+    }
+
+    .quiz-header.visible {
+      display: block;
+    }
+
+    .quiz-header-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 9px;
+      font-size: 13px;
+    }
+
+    .score-pill {
+      flex: 0 0 auto;
+      padding: 5px 9px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+    }
+
+    .progress-track {
+      height: 8px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, #ffcf33, #ff7b22);
+      border-radius: inherit;
+      transition: width 0.3s ease;
+    }
+
+    .screen {
+      display: none;
+      animation: screenIn 0.3s ease both;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes screenIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card {
+      padding: clamp(18px, 4vw, 30px);
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(11, 63, 143, 0.12);
+      border-radius: var(--raio);
+      box-shadow: var(--sombra);
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #9ddcff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .result-card h1 {
+      margin: 0;
+      font-size: clamp(27px, 7vw, 42px);
+      line-height: 1.08;
+    }
+
+    .standard-note {
+      padding: 11px 12px;
+      margin: 12px 0;
+      color: #164f75;
+      background: var(--azul-100);
+      border-left: 4px solid var(--azul-500);
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .primary-btn,
+    .secondary-btn,
+    .ghost-btn,
+    .danger-btn,
+    .whatsapp-btn {
+      min-height: 50px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-weight: 750;
+      transition: transform 0.14s ease, filter 0.14s ease, opacity 0.14s ease;
+    }
+
+    .primary-btn,
+    .danger-btn {
+      color: var(--branco);
+      background: linear-gradient(135deg, var(--vermelho-700), var(--vermelho-500));
+      border: 0;
+      box-shadow: 0 10px 20px rgba(211, 22, 53, 0.24);
+    }
+
+    .secondary-btn {
+      color: var(--branco);
+      background: linear-gradient(135deg, var(--azul-900), var(--azul-700));
+      border: 0;
+    }
+
+    .ghost-btn {
+      color: var(--azul-900);
+      background: var(--branco);
+      border: 1px solid #aac8e2;
+    }
+
+    .whatsapp-btn {
+      color: var(--branco);
+      background: linear-gradient(135deg, #087c48, #20b76b);
+      border: 0;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      filter: grayscale(0.5);
+      opacity: 0.45;
+      box-shadow: none;
+    }
+
+    button:not(:disabled):active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .question-label,
+    .solution-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 10px;
+      margin-bottom: 12px;
+      color: var(--azul-900);
+      background: var(--azul-100);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .question-title {
+      margin: 0 0 15px;
+      color: var(--azul-950);
+      font-size: clamp(20px, 5vw, 27px);
+      line-height: 1.22;
+    }
+
+    .question-text {
+      color: #1e2b43;
+      font-size: 17px;
+      font-weight: 400;
+    }
+
+    .question-text p {
+      margin: 0 0 12px;
+    }
+
+    .question-text .roman-list {
+      display: grid;
+      gap: 5px;
+      margin: 13px 0;
+      padding: 12px;
+      background: var(--azul-50);
+      border: 1px solid #d6e9f8;
+      border-radius: 13px;
+    }
+
+    .question-text .definition-list {
+      display: grid;
+      gap: 9px;
+      margin: 13px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .question-text .definition-list li {
+      padding: 10px 11px;
+      background: #f8fbff;
+      border-left: 3px solid var(--azul-500);
+      border-radius: 8px;
+    }
+
+    .statement {
+      padding: 12px;
+      margin: 10px 0;
+      background: #f8fbff;
+      border: 1px solid #d7e6f2;
+      border-radius: 12px;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .option-btn,
+    .option-review {
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      align-items: start;
+      gap: 10px;
+      width: 100%;
+      min-height: 56px;
+      padding: 11px 12px;
+      color: var(--cinza-900);
+      text-align: left;
+      background: var(--branco);
+      border: 1px solid #c8d8e7;
+      border-radius: 14px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--azul-500);
+      box-shadow: 0 7px 16px rgba(14, 93, 166, 0.1);
+    }
+
+    .option-letter {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      color: var(--azul-900);
+      background: var(--azul-100);
+      border-radius: 10px;
+      font-weight: 850;
+    }
+
+    .option-btn.selected {
+      background: #edf7ff;
+      border: 2px solid var(--azul-500);
+    }
+
+    .option-btn.correct,
+    .option-review.correct {
+      background: var(--verde-100);
+      border: 2px solid #22a46c;
+    }
+
+    .option-btn.incorrect,
+    .option-review.incorrect {
+      background: #fff0f2;
+      border: 2px solid var(--vermelho-500);
+    }
+
+    .option-btn.correct .option-letter,
+    .option-review.correct .option-letter {
+      color: var(--branco);
+      background: var(--verde-700);
+    }
+
+    .option-btn.incorrect .option-letter,
+    .option-review.incorrect .option-letter {
+      color: var(--branco);
+      background: var(--vermelho-600);
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.45fr;
+      gap: 9px;
+      margin-top: 18px;
+    }
+
+    .nav-grid.three {
+      grid-template-columns: 0.9fr 1.2fr 0.9fr;
+    }
+
+    .feedback-banner {
+      padding: 15px;
+      margin-bottom: 14px;
+      border-radius: 15px;
+      font-size: 17px;
+    }
+
+    .feedback-banner.correct {
+      color: #075f39;
+      background: var(--verde-100);
+      border: 1px solid #9cdfbd;
+    }
+
+    .feedback-banner.incorrect {
+      color: #9f1026;
+      background: #fff0f2;
+      border: 1px solid #ffc1ca;
+    }
+
+    .feedback-banner strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 19px;
+    }
+
+    .question-copy {
+      padding: 15px;
+      margin-bottom: 16px;
+      background: #f8fbff;
+      border: 1px solid #d5e5f2;
+      border-radius: 15px;
+    }
+
+    .question-copy h3 {
+      margin: 0 0 10px;
+      color: var(--azul-900);
+      font-size: 18px;
+    }
+
+    .review-options {
+      display: grid;
+      gap: 8px;
+      margin-top: 13px;
+    }
+
+    .solution {
+      color: #23314a;
+      font-size: 16px;
+    }
+
+    .solution h3 {
+      margin: 22px 0 7px;
+      color: var(--azul-900);
+      font-size: 19px;
+    }
+
+    .solution h3:first-child {
+      margin-top: 0;
+    }
+
+    .solution p {
+      margin: 0 0 11px;
+    }
+
+    .solution ul,
+    .solution ol {
+      margin: 8px 0 14px;
+      padding-left: 22px;
+    }
+
+    .solution li {
+      margin-bottom: 6px;
+    }
+
+    .answer-box,
+    .memory-box {
+      padding: 13px 14px;
+      margin: 15px 0;
+      border-radius: 13px;
+    }
+
+    .answer-box {
+      color: #075f39;
+      background: var(--verde-100);
+      border-left: 5px solid var(--verde-700);
+    }
+
+    .memory-box {
+      color: #614800;
+      background: var(--amarelo-100);
+      border-left: 5px solid #e4a900;
+    }
+
+    .table-wrap {
+      margin: 13px 0;
+      overflow-x: auto;
+      border: 1px solid #d1e0ec;
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      background: var(--branco);
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      padding: 10px;
+      text-align: left;
+      border-bottom: 1px solid #dce7ef;
+    }
+
+    th {
+      color: var(--branco);
+      background: var(--azul-800);
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .result-card {
+      padding: 26px 20px;
+      text-align: center;
+      background: var(--branco);
+      border: 1px solid rgba(11, 63, 143, 0.12);
+      border-radius: 23px;
+      box-shadow: var(--sombra);
+    }
+
+    .medal {
+      display: grid;
+      width: 86px;
+      height: 86px;
+      margin: 0 auto 14px;
+      place-items: center;
+      background: linear-gradient(145deg, #fff5ae, #f2b929);
+      border: 6px solid #fff9d9;
+      border-radius: 50%;
+      box-shadow: 0 12px 25px rgba(213, 154, 10, 0.24);
+      font-size: 42px;
+    }
+
+    .result-card h1 {
+      color: var(--azul-950);
+    }
+
+    .score-circle {
+      display: grid;
+      width: 148px;
+      height: 148px;
+      margin: 0 auto 16px;
+      place-items: center;
+      color: var(--branco);
+      background: linear-gradient(145deg, var(--azul-900), var(--azul-500));
+      border: 8px solid #dff3ff;
+      border-radius: 50%;
+      box-shadow: 0 16px 30px rgba(6, 83, 157, 0.23);
+    }
+
+    .score-circle strong {
+      display: block;
+      font-size: 35px;
+      line-height: 1;
+    }
+
+    .score-circle span {
+      display: block;
+      margin-top: 6px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .result-message {
+      max-width: 600px;
+      margin: 0 auto 18px;
+      color: var(--cinza-700);
+    }
+
+    .result-breakdown {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 18px 0;
+    }
+
+    .result-stat {
+      padding: 12px 6px;
+      background: var(--azul-50);
+      border: 1px solid #d5e7f5;
+      border-radius: 13px;
+    }
+
+    .result-stat strong {
+      display: block;
+      color: var(--azul-900);
+      font-size: 22px;
+    }
+
+    .result-stat span {
+      color: var(--cinza-700);
+      font-size: 12px;
+    }
+
+    .result-actions {
+      display: grid;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      white-space: nowrap;
+      border: 0;
+      clip: rect(0, 0, 0, 0);
+    }
+
+    @media (min-width: 720px) {
+      .app {
+        padding-top: 22px;
+      }
+
+      .brand-bar {
+        padding-inline: 16px;
+      }
+
+      .result-actions {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .app {
+        padding-inline: 8px;
+      }
+
+      .brand-copy strong {
+        font-size: 13px;
+      }
+
+      .card {
+        padding: 17px 14px;
+      }
+
+      .question-text {
+        font-size: 16px;
+      }
+
+      .nav-grid.three {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .nav-grid.three .danger-btn {
+        grid-column: 1 / -1;
+      }
+
+      .option-btn,
+      .option-review {
+        grid-template-columns: 34px 1fr;
+        padding-inline: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app" id="app">
+    <header class="brand-bar">
+      <div class="brand-mark" aria-hidden="true">PM</div>
+      <div class="brand-copy">
+        <span>Material exclusivo</span>
+        <strong>Curso de Contabilidade Professor Moreira</strong>
+      </div>
+    </header>
+
+    <section class="quiz-header visible" id="quizHeader" aria-label="Progresso do quiz">
+      <div class="quiz-header-line">
+        <span id="progressText">Questão 1 de 4</span>
+        <span class="score-pill" id="scoreText">0 acerto</span>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </section>
+
+    <section class="screen active" id="questionScreen" aria-live="polite">
+      <article class="card">
+        <div class="question-label" id="questionBadge">Questão 1</div>
+        <h1 class="question-title" id="questionTitle">Conceitos de perito contábil</h1>
+        <div class="question-text" id="questionText"></div>
+        <div class="options" id="optionsContainer"></div>
+
+        <div class="nav-grid">
+          <button class="ghost-btn" id="previousQuestion" type="button">← Voltar</button>
+          <button class="primary-btn" id="confirmAnswer" type="button" disabled>Confirmar resposta</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="screen" id="feedbackScreen" aria-live="polite">
+      <article class="card">
+        <div class="feedback-banner" id="feedbackBanner"></div>
+
+        <div class="question-copy">
+          <h3>Questão completa</h3>
+          <div class="question-text" id="feedbackQuestionText"></div>
+          <div class="review-options" id="feedbackOptions"></div>
+        </div>
+
+        <div class="solution-label">Resolução comentada</div>
+        <div class="solution" id="solutionText"></div>
+
+        <div class="nav-grid three">
+          <button class="ghost-btn" id="backToQuestion" type="button">← Questão</button>
+          <button class="secondary-btn" id="nextQuestion" type="button">Próxima →</button>
+          <button class="danger-btn" id="restartFromFeedback" type="button">↻ Reiniciar</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="screen" id="resultScreen" aria-live="polite">
+      <div class="result-card">
+        <div class="medal" id="resultMedal" aria-hidden="true">🏆</div>
+        <p class="eyebrow" style="color:#075ab8">Atividade concluída</p>
+        <h1>Resultado final</h1>
+
+        <div class="score-circle">
+          <div>
+            <strong id="resultScore">0/4</strong>
+            <span id="resultPoints">0 pontos</span>
+          </div>
+        </div>
+
+        <p class="result-message" id="resultMessage"></p>
+
+        <div class="result-breakdown">
+          <div class="result-stat">
+            <strong id="correctCount">0</strong>
+            <span>Acertos</span>
+          </div>
+          <div class="result-stat">
+            <strong id="wrongCount">0</strong>
+            <span>Erros</span>
+          </div>
+          <div class="result-stat">
+            <strong id="percentageScore">0%</strong>
+            <span>Aproveitamento</span>
+          </div>
+        </div>
+
+        <div class="standard-note" style="text-align:left">
+          Gabarito: 1-E · 2-D · 3-A · 4-A.
+        </div>
+
+        <div class="result-actions">
+          <button class="whatsapp-btn" id="sendResult" type="button">Enviar resultado ao Professor</button>
+          <button class="primary-btn" id="restartQuiz" type="button">Refazer o quiz</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    "use strict";
+
+    const questions = [
+      {
+        title: "Conceitos de perito contábil",
+        correct: 4,
+        statement: `
+          <p><strong>01 –</strong> A NBC PP 01 (R1), de 19 de março de 2020, revisa a norma que trata do perito contábil, estabelecendo diretrizes para a atuação dos profissionais que exercem a função de perito em contextos judiciais, extrajudiciais e arbitrais. A norma define os requisitos de competência técnica, independência e ética que o perito contábil deve observar, além de orientar para garantir a qualidade e a confiabilidade das informações fornecidas no exercício dessa função.</p>
+          <p>Relacione os termos estabelecidos na NBC PP 01 (R1) com suas respectivas definições:</p>
+          <div class="roman-list">
+            <span>I – Assistente técnico;</span>
+            <span>II – Perito arbitral;</span>
+            <span>III – Perito do juízo;</span>
+            <span>IV – Perito oficial.</span>
+          </div>
+          <ul class="definition-list">
+            <li>( &nbsp; ) é o contador nomeado pelo Poder Judiciário para exercício da perícia contábil;</li>
+            <li>( &nbsp; ) é o contador nomeado em arbitragem para exercício da perícia contábil;</li>
+            <li>( &nbsp; ) é o contador investido na função por lei e pertencente a órgão especial do Estado;</li>
+            <li>( &nbsp; ) é o contador ou órgão técnico ou científico indicado e contratado pela parte em perícias contábeis.</li>
+          </ul>
+          <p>Assinale a opção que indica a correspondência correta, na ordem apresentada.</p>
+        `,
+        options: [
+          "III – II – I – IV.",
+          "IV – II – I – III.",
+          "IV – I – II – III.",
+          "III – I – II – IV.",
+          "III – II – IV – I."
+        ],
+        solution: `
+          <h3>1ª definição — Perito do juízo</h3>
+          <p>O contador nomeado pelo Poder Judiciário para realizar a perícia contábil é o <strong>perito do juízo</strong>. Logo, a primeira lacuna recebe o número <strong>III</strong>.</p>
+
+          <h3>2ª definição — Perito arbitral</h3>
+          <p>O contador nomeado em procedimento de arbitragem é o <strong>perito arbitral</strong>. Portanto, a segunda lacuna recebe o número <strong>II</strong>.</p>
+
+          <h3>3ª definição — Perito oficial</h3>
+          <p>O contador investido na função por lei e pertencente a órgão especial do Estado é o <strong>perito oficial</strong>. Assim, a terceira lacuna recebe o número <strong>IV</strong>.</p>
+
+          <h3>4ª definição — Assistente técnico</h3>
+          <p>O contador ou órgão técnico ou científico indicado e contratado por uma das partes é o <strong>assistente técnico</strong>. Logo, a quarta lacuna recebe o número <strong>I</strong>.</p>
+
+          <div class="answer-box">
+            <strong>Sequência correta:</strong> III – II – IV – I.<br>
+            <strong>Resposta: alternativa E.</strong>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Profissional</th><th>Forma de atuação</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Perito do juízo</td><td>Nomeado pelo Poder Judiciário</td></tr>
+                <tr><td>Perito arbitral</td><td>Nomeado em arbitragem</td></tr>
+                <tr><td>Perito oficial</td><td>Investido por lei e pertencente a órgão do Estado</td></tr>
+                <tr><td>Assistente técnico</td><td>Indicado e contratado pela parte</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="memory-box"><strong>Dica:</strong> juiz nomeia o perito do juízo; a parte contrata o assistente técnico.</div>
+        `
+      },
+      {
+        title: "Habilitação profissional",
+        correct: 3,
+        statement: `
+          <p><strong>02 –</strong> Em relação à perícia contábil, avalie as afirmativas a seguir.</p>
+          <div class="statement"><strong>I.</strong> O laudo pericial contábil e o parecer pericial contábil devem ser elaborados somente por contador ou pessoa jurídica, se a lei assim permitir, que estejam devidamente registrados e habilitados.</div>
+          <div class="statement"><strong>II.</strong> O perito deve comprovar sua habilitação por intermédio de Certidão de Regularidade Profissional emitida pelos Conselhos Regionais de Contabilidade ou do Cadastro Nacional de Peritos Contábeis do CFC.</div>
+          <div class="statement"><strong>III.</strong> A aprovação no Exame de Qualificação Técnica (EQT) para perito contábil assegura ao contador o registro no Cadastro Nacional de Peritos Contábeis (CNPC) do Conselho Federal de Contabilidade (CFC). Este exame tem por objetivo aferir o nível de conhecimento e a competência técnico-profissional necessários ao contador que pretende atuar na atividade de perícia contábil.</div>
+          <p>Está correto o que se afirma em:</p>
+        `,
+        options: [
+          "I e II, apenas.",
+          "I e III, apenas.",
+          "II e III, apenas.",
+          "I, II e III."
+        ],
+        solution: `
+          <h3>Afirmativa I — Verdadeira</h3>
+          <p>O laudo pericial contábil e o parecer pericial contábil são trabalhos técnicos da Ciência Contábil. Por isso, somente podem ser elaborados por contador ou, se a legislação permitir, por pessoa jurídica devidamente registrada e habilitada.</p>
+          <p>Um leigo, um profissional de outra área ou um profissional sem habilitação regular não pode elaborar validamente um trabalho pericial contábil.</p>
+
+          <h3>Afirmativa II — Verdadeira</h3>
+          <p>O perito deve comprovar sua habilitação mediante Certidão de Regularidade Profissional emitida pelo Conselho Regional de Contabilidade ou obtida por meio do Cadastro Nacional de Peritos Contábeis do CFC.</p>
+          <p>A certidão demonstra que o profissional está registrado e em situação regular para exercer a atividade.</p>
+
+          <h3>Afirmativa III — Verdadeira</h3>
+          <p>O Exame de Qualificação Técnica para perito contábil avalia o nível de conhecimento e a competência técnico-profissional do contador que pretende atuar em perícia. A aprovação assegura o registro no Cadastro Nacional de Peritos Contábeis.</p>
+
+          <div class="answer-box">
+            As afirmativas <strong>I, II e III são verdadeiras</strong>.<br>
+            <strong>Resposta: alternativa D.</strong>
+          </div>
+
+          <div class="memory-box">
+            <strong>Não confunda:</strong> o CRC demonstra a regularidade profissional; o EQT avalia conhecimentos específicos; o CNPC reúne os peritos contábeis qualificados.
+          </div>
+        `
+      },
+      {
+        title: "Impedimento, provas e honorários",
+        correct: 0,
+        statement: `
+          <p><strong>03 –</strong> A Norma Brasileira de Contabilidade Profissional – Perito (NBC PP 01) estabelece as diretrizes e os requisitos para a atuação dos contadores como peritos, incluindo qualificações, deveres, responsabilidades, normas de conduta e as situações que podem acarretar impedimento ou suspeição.</p>
+          <p>Analise as afirmativas a seguir, com base na NBC PP 01, e assinale (V) para a afirmativa verdadeira e (F) para a falsa.</p>
+          <div class="statement">( &nbsp; ) Em casos de impedimento ou suspeição, o perito contábil tem a opção de continuar no caso desde que obtenha o consentimento expresso de todas as partes envolvidas e da autoridade competente.</div>
+          <div class="statement">( &nbsp; ) A NBC PP 01 permite que o perito utilize documentos externos aos autos processuais como elementos de prova, desde que previamente acordado com as partes e autorizado pelo juiz ou autoridade competente.</div>
+          <div class="statement">( &nbsp; ) O perito contábil deve elaborar a proposta de honorários periciais considerando não apenas os custos e o tempo necessário para a execução dos trabalhos, mas também levando em conta a relevância e o risco envolvidos no objeto da perícia.</div>
+          <p>As afirmativas são, respectivamente:</p>
+        `,
+        options: [
+          "F – F – V.",
+          "V – F – F.",
+          "F – V – F.",
+          "V – V – V."
+        ],
+        solution: `
+          <h3>Primeira afirmativa — Falsa</h3>
+          <p>Quando existir impedimento ou suspeição capaz de comprometer a imparcialidade ou a independência, o perito deve declarar a situação e justificar sua escusa ou seu afastamento.</p>
+          <p>O consentimento das partes não elimina automaticamente o conflito de interesses. Portanto, o perito não possui uma opção genérica de continuar no caso apenas porque as partes e a autoridade concordaram.</p>
+
+          <h3>Segunda afirmativa — Falsa</h3>
+          <p>A NBC PP 01 não estabelece, da forma apresentada, que documentos externos somente podem ser utilizados após acordo prévio das partes e autorização do juiz.</p>
+          <p>Os elementos de prova podem estar nos autos ou ser arrecadados por meio de diligências. Quando precisar de documentos, livros, dados ou informações relacionados ao objeto da perícia, o perito deve formalizar a solicitação, normalmente mediante termo de diligência.</p>
+          <p>Assim, o problema não é a utilização de documentos obtidos fora dos autos, mas a condição genérica e cumulativa criada pela afirmativa, que não consta da norma dessa maneira.</p>
+
+          <h3>Terceira afirmativa — Verdadeira</h3>
+          <p>A proposta de honorários deve considerar fatores técnicos e objetivos, como relevância, vulto, risco, responsabilidade, complexidade operacional, pessoal técnico, prazo e forma de recebimento.</p>
+          <p>Logo, os honorários não são definidos apenas pela quantidade de horas trabalhadas ou pelos custos imediatos.</p>
+
+          <div class="answer-box">
+            <strong>Sequência correta:</strong> F – F – V.<br>
+            <strong>Resposta: alternativa A.</strong>
+          </div>
+
+          <div class="memory-box"><strong>Dica:</strong> impedimento exige declaração; documentos podem ser arrecadados em diligência; relevância e risco influenciam os honorários.</div>
+        `
+      },
+      {
+        title: "Honorários da perícia contábil",
+        correct: 0,
+        statement: `
+          <p><strong>04 –</strong> No que tange ao conceito de honorários da perícia contábil, é correto afirmar, com base na NBC PP 01 (R1) – Perito Contábil, que:</p>
+        `,
+        options: [
+          "os honorários periciais fixados ou arbitrados e não quitados podem ser executados, judicialmente, pelo perito em conformidade com os dispositivos do Código de Processo Civil.",
+          "ainda que a perícia seja considerada inconclusiva ou ineficiente, não há hipótese prevista em lei que determine a devolução parcial ou total dos valores recebidos.",
+          "o perito nomeado pode requerer a liberação de até 30% dos honorários depositados, quando julgar necessário para o custeio antes do início dos trabalhos.",
+          "na elaboração da proposta de honorários, o perito deve considerar, entre outros fatores: quem será o magistrado da causa; quem são as partes da causa; a complexidade da matéria e o prazo estabelecido para o recebimento dos honorários."
+        ],
+        solution: `
+          <h3>Alternativa A — Correta</h3>
+          <p>Os honorários fixados ou arbitrados representam a remuneração devida ao perito. Se não forem quitados, o profissional poderá promover sua execução judicial conforme os dispositivos do Código de Processo Civil.</p>
+          <p>Exemplo: se o juiz fixar os honorários em R$ 10.000 e o responsável não efetuar o pagamento, o perito poderá cobrar judicialmente o valor devido.</p>
+
+          <h3>Alternativa B — Incorreta</h3>
+          <p>Quando a perícia for considerada inconclusiva ou ineficiente, ou quando o perito for substituído, a autoridade competente pode determinar a redução ou a devolução dos honorários já recebidos.</p>
+          <p>Portanto, é incorreto afirmar que os valores nunca poderão ser devolvidos.</p>
+
+          <h3>Alternativa C — Incorreta</h3>
+          <p>A NBC PP 01 (R1) permitia ao perito nomeado requerer a liberação de até <strong>50%</strong> dos honorários depositados para custeio antes do início dos trabalhos.</p>
+          <p>A alternativa apresenta 30%, razão pela qual está errada.</p>
+
+          <h3>Alternativa D — Incorreta</h3>
+          <p>A identidade do magistrado e das partes não constitui critério para a formação dos honorários. O perito deve utilizar fatores técnicos e objetivos, como relevância, vulto, risco, responsabilidade, complexidade operacional, pessoal técnico, prazo estabelecido e forma de recebimento.</p>
+          <p>A alternativa também altera a redação normativa ao mencionar “prazo estabelecido para o recebimento”, quando a norma tratava separadamente do prazo estabelecido e da forma de recebimento.</p>
+
+          <div class="answer-box">
+            Os honorários não quitados podem ser executados judicialmente.<br>
+            <strong>Resposta: alternativa A.</strong>
+          </div>
+
+          <div class="memory-box">
+            <strong>Memorize:</strong> antecipação de até 50%; possibilidade de devolução; possibilidade de execução judicial dos honorários não pagos.
+          </div>
+        `
+      }
+    ];
+
+    const letters = ["A", "B", "C", "D", "E"];
+    const storageKey = "quizPericiaProfessorMoreiraV2";
+
+    const state = {
+      current: 0,
+      answers: Array(questions.length).fill(null),
+      drafts: Array(questions.length).fill(null),
+      completed: false,
+      screen: "question"
+    };
+
+    const screens = {
+      question: document.getElementById("questionScreen"),
+      feedback: document.getElementById("feedbackScreen"),
+      result: document.getElementById("resultScreen")
+    };
+
+    const quizHeader = document.getElementById("quizHeader");
+    const progressText = document.getElementById("progressText");
+    const scoreText = document.getElementById("scoreText");
+    const progressFill = document.getElementById("progressFill");
+    const questionBadge = document.getElementById("questionBadge");
+    const questionTitle = document.getElementById("questionTitle");
+    const questionText = document.getElementById("questionText");
+    const optionsContainer = document.getElementById("optionsContainer");
+    const previousQuestion = document.getElementById("previousQuestion");
+    const confirmAnswer = document.getElementById("confirmAnswer");
+    const feedbackBanner = document.getElementById("feedbackBanner");
+    const feedbackQuestionText = document.getElementById("feedbackQuestionText");
+    const feedbackOptions = document.getElementById("feedbackOptions");
+    const solutionText = document.getElementById("solutionText");
+    const backToQuestion = document.getElementById("backToQuestion");
+    const nextQuestion = document.getElementById("nextQuestion");
+    const restartFromFeedback = document.getElementById("restartFromFeedback");
+    const restartQuizButton = document.getElementById("restartQuiz");
+    const sendResult = document.getElementById("sendResult");
+
+    function correctAnswersCount() {
+      return state.answers.reduce((total, answer, index) => {
+        return total + (answer === questions[index].correct ? 1 : 0);
+      }, 0);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify({
+          current: state.current,
+          answers: state.answers,
+          drafts: state.drafts,
+          completed: state.completed
+        }));
+      } catch (error) {
+        // O quiz continua funcionando mesmo se o navegador bloquear o armazenamento local.
+      }
+    }
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey));
+        if (!saved || !Array.isArray(saved.answers) || saved.answers.length !== questions.length) return;
+
+        state.current = Number.isInteger(saved.current) ? Math.min(Math.max(saved.current, 0), questions.length - 1) : 0;
+        state.answers = saved.answers;
+        state.drafts = Array.isArray(saved.drafts) && saved.drafts.length === questions.length
+          ? saved.drafts
+          : Array(questions.length).fill(null);
+        state.completed = Boolean(saved.completed);
+      } catch (error) {
+        // Ignora dados locais inválidos.
+      }
+    }
+
+    function showScreen(screenName) {
+      Object.entries(screens).forEach(([name, element]) => {
+        element.classList.toggle("active", name === screenName);
+      });
+
+      state.screen = screenName;
+      const activityVisible = screenName === "question" || screenName === "feedback";
+      quizHeader.classList.toggle("visible", activityVisible);
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateHeader() {
+      const correct = correctAnswersCount();
+      const answered = state.answers.filter(answer => answer !== null).length;
+      progressText.textContent = `Questão ${state.current + 1} de ${questions.length}`;
+      scoreText.textContent = `${correct} ${correct === 1 ? "acerto" : "acertos"}`;
+      progressFill.style.width = `${(answered / questions.length) * 100}%`;
+    }
+
+    function renderQuestion() {
+      const question = questions[state.current];
+      const savedAnswer = state.answers[state.current];
+      const draft = state.drafts[state.current];
+
+      questionBadge.textContent = `Questão ${state.current + 1}`;
+      questionTitle.textContent = question.title;
+      questionText.innerHTML = question.statement;
+      optionsContainer.innerHTML = "";
+
+      question.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "option-btn";
+        button.dataset.index = String(index);
+        button.innerHTML = `<span class="option-letter">${letters[index]}</span><span>${option}</span>`;
+
+        const selectedIndex = savedAnswer !== null ? savedAnswer : draft;
+        if (selectedIndex === index) button.classList.add("selected");
+
+        if (savedAnswer !== null) {
+          button.disabled = true;
+          if (index === question.correct) button.classList.add("correct");
+          if (index === savedAnswer && savedAnswer !== question.correct) button.classList.add("incorrect");
+        } else {
+          button.addEventListener("click", () => selectOption(index));
+        }
+
+        optionsContainer.appendChild(button);
+      });
+
+      previousQuestion.disabled = state.current === 0;
+
+      if (savedAnswer !== null) {
+        confirmAnswer.disabled = false;
+        confirmAnswer.textContent = "Ver resolução detalhada";
+      } else {
+        confirmAnswer.disabled = draft === null;
+        confirmAnswer.textContent = "Confirmar resposta";
+      }
+
+      updateHeader();
+      showScreen("question");
+    }
+
+    function selectOption(index) {
+      if (state.answers[state.current] !== null) return;
+      state.drafts[state.current] = index;
+      optionsContainer.querySelectorAll(".option-btn").forEach((button, buttonIndex) => {
+        button.classList.toggle("selected", buttonIndex === index);
+      });
+      confirmAnswer.disabled = false;
+      saveState();
+    }
+
+    function confirmCurrentAnswer() {
+      if (state.answers[state.current] !== null) {
+        renderFeedback();
+        return;
+      }
+
+      const chosen = state.drafts[state.current];
+      if (chosen === null) return;
+
+      state.answers[state.current] = chosen;
+      saveState();
+      renderFeedback();
+    }
+
+    function renderFeedback() {
+      const question = questions[state.current];
+      const selected = state.answers[state.current];
+      if (selected === null) {
+        renderQuestion();
+        return;
+      }
+
+      const isCorrect = selected === question.correct;
+      feedbackBanner.className = `feedback-banner ${isCorrect ? "correct" : "incorrect"}`;
+      feedbackBanner.innerHTML = isCorrect
+        ? `<strong>✓ Resposta correta!</strong>Você marcou a alternativa ${letters[selected]}.`
+        : `<strong>✕ Resposta incorreta.</strong>Você marcou ${letters[selected]}, mas a resposta correta é ${letters[question.correct]}.`;
+
+      feedbackQuestionText.innerHTML = question.statement;
+      feedbackOptions.innerHTML = "";
+
+      question.options.forEach((option, index) => {
+        const review = document.createElement("div");
+        review.className = "option-review";
+        if (index === question.correct) review.classList.add("correct");
+        if (index === selected && selected !== question.correct) review.classList.add("incorrect");
+        review.innerHTML = `<span class="option-letter">${letters[index]}</span><span>${option}</span>`;
+        feedbackOptions.appendChild(review);
+      });
+
+      solutionText.innerHTML = question.solution;
+      nextQuestion.textContent = state.current === questions.length - 1 ? "Ver resultado →" : "Próxima questão →";
+      updateHeader();
+      showScreen("feedback");
+    }
+
+    function previous() {
+      if (state.current === 0) return;
+      state.current -= 1;
+      saveState();
+      renderQuestion();
+    }
+
+    function next() {
+      if (state.current < questions.length - 1) {
+        state.current += 1;
+        saveState();
+        renderQuestion();
+      } else {
+        state.completed = true;
+        saveState();
+        renderResult();
+      }
+    }
+
+    function performanceMessage(correct, percentage) {
+      if (percentage === 100) return "Excelente! Você dominou os principais pontos cobrados nessas questões de perícia contábil.";
+      if (percentage >= 75) return "Muito bom! Seu desempenho demonstra ótimo domínio do conteúdo. Revise apenas o ponto em que houve dúvida.";
+      if (percentage >= 50) return "Bom caminho! Releia as resoluções comentadas e refaça o quiz para consolidar os conceitos.";
+      return "Continue estudando. As resoluções detalhadas mostram exatamente os pontos que precisam ser reforçados.";
+    }
+
+    function renderResult() {
+      const correct = correctAnswersCount();
+      const percentage = Math.round((correct / questions.length) * 100);
+      const points = correct * 10;
+
+      document.getElementById("resultScore").textContent = `${correct}/${questions.length}`;
+      document.getElementById("resultPoints").textContent = `${points} de ${questions.length * 10} pontos`;
+      document.getElementById("correctCount").textContent = String(correct);
+      document.getElementById("wrongCount").textContent = String(questions.length - correct);
+      document.getElementById("percentageScore").textContent = `${percentage}%`;
+      document.getElementById("resultMessage").textContent = performanceMessage(correct, percentage);
+      document.getElementById("resultMedal").textContent = percentage === 100 ? "🏆" : percentage >= 75 ? "🥇" : percentage >= 50 ? "🥈" : "📘";
+
+      showScreen("result");
+    }
+
+    function restartQuiz() {
+      const confirmed = window.confirm("Deseja reiniciar o quiz e apagar as respostas atuais?");
+      if (!confirmed) return;
+
+      state.current = 0;
+      state.answers = Array(questions.length).fill(null);
+      state.drafts = Array(questions.length).fill(null);
+      state.completed = false;
+      saveState();
+      renderQuestion();
+    }
+
+    function sendResultToProfessor() {
+      const correct = correctAnswersCount();
+      const percentage = Math.round((correct / questions.length) * 100);
+      const text = [
+        "Olá, Professor Moreira!",
+        "",
+        `Concluí o quiz de Perícia Contábil.`,
+        `Resultado: ${correct}/${questions.length} acertos`,
+        `Pontuação: ${correct * 10}/${questions.length * 10}`,
+        `Aproveitamento: ${percentage}%`
+      ].join("\n");
+
+      window.open(`https://wa.me/5561985323574?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    }
+
+    confirmAnswer.addEventListener("click", confirmCurrentAnswer);
+    previousQuestion.addEventListener("click", previous);
+    backToQuestion.addEventListener("click", renderQuestion);
+    nextQuestion.addEventListener("click", next);
+    restartFromFeedback.addEventListener("click", restartQuiz);
+    restartQuizButton.addEventListener("click", restartQuiz);
+    sendResult.addEventListener("click", sendResultToProfessor);
+
+    loadState();
+    if (state.completed) {
+      renderResult();
+    } else {
+      renderQuestion();
+    }
+  </script>
+</body>
+</html>
